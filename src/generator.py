@@ -1,10 +1,43 @@
-"""Compatibility imports for the original CLI and educational tests."""
+"""Re-exportaciones de compatibilidad para la CLI y los tests."""
 
 from backend.passforge.generator import (
+    ALLOWED_SEPARATORS,
+    AMBIGUOUS_CHARS,
     MAX_LENGTH,
+    MAX_TOKEN_BYTES,
+    MAX_WORDS,
     MIN_LENGTH,
+    MIN_TOKEN_BYTES,
+    MIN_WORDS,
+    SAFE_SYMBOLS,
+    TOKEN_FORMATS,
+    build_character_pools,
     estimate_entropy,
+    estimate_exhaustive_years,
+    estimate_passphrase_entropy,
+    estimate_token_entropy,
+    generate_passphrase,
     generate_password,
+    generate_token,
 )
 
-__all__ = ["MAX_LENGTH", "MIN_LENGTH", "estimate_entropy", "generate_password"]
+__all__ = [
+    "ALLOWED_SEPARATORS",
+    "AMBIGUOUS_CHARS",
+    "MAX_LENGTH",
+    "MAX_TOKEN_BYTES",
+    "MAX_WORDS",
+    "MIN_LENGTH",
+    "MIN_TOKEN_BYTES",
+    "MIN_WORDS",
+    "SAFE_SYMBOLS",
+    "TOKEN_FORMATS",
+    "build_character_pools",
+    "estimate_entropy",
+    "estimate_exhaustive_years",
+    "estimate_passphrase_entropy",
+    "estimate_token_entropy",
+    "generate_passphrase",
+    "generate_password",
+    "generate_token",
+]

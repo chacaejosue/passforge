@@ -1,1 +1,1 @@
-"""PassForge application package."""
+"""Paquete principal de PassForge."""

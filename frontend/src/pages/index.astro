@@ -7,12 +7,11 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="#top" class="brand" id="brand-link" aria-label="PassForge — Volver al inicio">
-        <span class="brand-mark"><img src="/favicon.svg" alt="" width="32" height="32" /></span>
+        <span class="brand-mark"><img src="/favicon.svg" alt="" width="28" height="28" /></span>
         <span class="brand-text">Pass<span class="brand-accent">Forge</span></span>
       </a>
       <nav class="desktop-nav" aria-label="Navegación principal">
         <a href="#generador" data-nav-link="generador">Generador</a>
-        <a href="#guardar" data-nav-link="guardar">Custodia</a>
         <a href="#evolucion" data-nav-link="evolucion">Evolución</a>
         <a href="#seguridad" data-nav-link="seguridad">Seguridad</a>
         <a href="#arquitectura" data-nav-link="arquitectura">Arquitectura</a>
@@ -28,7 +27,7 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
           </svg>
         </button>
         <a class="github-link" href="https://github.com/chacaejosue/pass-forge" target="_blank" rel="noreferrer" aria-label="Repositorio en GitHub">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
           </svg>
           <span class="github-text">GitHub</span>
@@ -46,7 +45,6 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
       <div class="mobile-nav-inner">
         <div class="container mobile-nav-links">
           <a href="#generador" data-nav-link="generador" tabindex="-1">Generador</a>
-          <a href="#guardar" data-nav-link="guardar" tabindex="-1">Custodia</a>
           <a href="#evolucion" data-nav-link="evolucion" tabindex="-1">Evolución</a>
           <a href="#seguridad" data-nav-link="seguridad" tabindex="-1">Seguridad</a>
           <a href="#arquitectura" data-nav-link="arquitectura" tabindex="-1">Arquitectura</a>
@@ -56,24 +54,16 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
   </header>
 
   <main>
-    <section class="container hero-section">
-      <div class="hero-copy reveal">
-        <div class="tech-badges">
-          <span>Python 3.9+</span>
-          <span>Flask API</span>
-          <span>PEP 506 CSPRNG</span>
+    <section class="workbench-section">
+      <div class="container">
+        <div class="workbench-header">
+          <h1>Generación segura, <span>sin atajos.</span></h1>
+          <p class="workbench-meta">Contraseñas · Passphrases · Tokens Dev · Cero almacenamiento</p>
         </div>
-        <h1>Generación segura, <span>sin atajos.</span></h1>
-        <p>Contraseñas criptográficas de alta entropía con <code>secrets</code> de Python, sin almacenamiento.</p>
-        <div class="hero-actions">
-          <a href="#generador" class="button button-primary">Ir al generador</a>
-          <a href="#evolucion" class="button button-secondary">Ver evolución técnica</a>
-        </div>
-      </div>
-      <PasswordGenerator />
-    </section>
 
-    <PasswordManagerGuide />
+        <PasswordGenerator />
+      </div>
+    </section>
 
     <section id="evolucion" class="section">
       <div class="container">
@@ -82,120 +72,50 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
           <h2>Por qué <code>secrets</code> y no <em>random</em></h2>
           <p>La seguridad real empieza en la fuente de aleatoriedad.</p>
         </div>
-        <div class="comparison-grid">
-          <article class="surface comparison-card legacy reveal">
-            <div class="card-top">
-              <span class="tag danger">Insegura</span>
-              <code>random.choice()</code>
+
+        <div class="diff-panel reveal">
+          <div class="diff-header">
+            <span>generator.py</span>
+            <span>PEP 506</span>
+          </div>
+          <div class="diff-code-wrap">
+            <pre class="diff-code"><span class="diff-line is-removed">- import random</span>
+<span class="diff-line is-removed">- password = "".join(random.choice(alphabet) for _ in range(n))</span>
+<span class="diff-line is-added">+ import secrets</span>
+<span class="diff-line is-added">+ password = "".join(secrets.choice(alphabet) for _ in range(n))</span></pre>
+          </div>
+          <div class="diff-notes">
+            <div class="diff-note">
+              <div class="diff-note-head">
+                <code>random.choice()</code>
+                <span class="diff-pill is-danger">Insegura</span>
+              </div>
+              <p>Usa Mersenne Twister (determinista): su estado interno puede reconstruirse tras observar salidas. Pensado para estadística, no para contraseñas.</p>
             </div>
-            <h3>PRNG predecible</h3>
-            <p>Usa Mersenne Twister: es determinista y su estado interno puede reconstruirse.</p>
-            <ul>
-              <li>Pensado para estadística, no para claves.</li>
-            </ul>
-            <pre>import random  # Predecible</pre>
-          </article>
-          <article class="surface comparison-card current reveal">
-            <div class="card-top">
-              <span class="tag success">Criptográfico</span>
-              <code>secrets.choice()</code>
+            <div class="diff-note">
+              <div class="diff-note-head">
+                <code>secrets.choice()</code>
+                <span class="diff-pill is-ok">Criptográfica</span>
+              </div>
+              <p>Consume entropía nativa del sistema operativo (<code>os.urandom</code> / PEP 506) con distribución uniforme mediante <code>SystemRandom</code>.</p>
             </div>
-            <h3>CSPRNG del sistema</h3>
-            <p>Usa entropía nativa del sistema operativo (PEP 506), imposible de predecir.</p>
-            <ul>
-              <li>Mezclado uniforme con <code>SystemRandom</code>.</li>
-            </ul>
-            <pre>import secrets  # Grado criptográfico</pre>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="seguridad" class="section section-alt">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow">Buenas prácticas</span>
-          <h2>Principios clave</h2>
-          <p>Cuatro reglas esenciales alineadas con NIST y CISA.</p>
-        </div>
-        <div class="card-grid">
-          <article class="surface info-card reveal">
-            <span class="icon-box" aria-hidden="true">
-              <!-- Modern Binary Data / Entropy Icon -->
-              <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="14" y="14" width="4" height="6" rx="2"/>
-                <rect x="6" y="4" width="4" height="6" rx="2"/>
-                <path d="M6 20h4"/>
-                <path d="M14 10h4"/>
-                <path d="M6 14h2v6"/>
-                <path d="M14 4h2v6"/>
-              </svg>
-            </span>
-            <h3>Longitud primero</h3>
-            <p>16+ caracteres simples superan a cualquier clave corta con símbolos.</p>
-            <strong>Crecimiento exponencial</strong>
-          </article>
-          <article class="surface info-card reveal">
-            <span class="icon-box" aria-hidden="true">
-              <!-- Modern Fingerprint / Unique Identity Icon -->
-              <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 3"/>
-                <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
-                <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
-                <path d="M2 12a10 10 0 0 1 18-6"/>
-                <path d="M2 16h.01"/>
-                <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
-                <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
-                <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
-                <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
-              </svg>
-            </span>
-            <h3>Cero reutilización</h3>
-            <p>Una clave distinta por cuenta frena ataques tras filtraciones externas.</p>
-            <strong>Aislamiento</strong>
-          </article>
-          <article class="surface info-card reveal">
-            <span class="icon-box" aria-hidden="true">
-              <!-- Modern FolderLock / Vault Storage Icon -->
-              <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v2.5"/>
-                <rect width="8" height="5" x="14" y="15" rx="1"/>
-                <path d="M16 15v-1.5a2 2 0 1 1 4 0V15"/>
-              </svg>
-            </span>
-            <h3>Bóveda cifrada</h3>
-            <p>Guárdalas en un gestor de conocimiento cero cifrado en tu dispositivo.</p>
-            <strong>Cero conocimiento</strong>
-          </article>
-          <article class="surface info-card reveal">
-            <span class="icon-box" aria-hidden="true">
-              <!-- Modern KeyRound / FIDO2 Passkey Icon -->
-              <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/>
-                <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>
-              </svg>
-            </span>
-            <h3>MFA y Passkeys</h3>
-            <p>Activa segundo factor con Passkeys, llaves FIDO2 o TOTP (evita SMS).</p>
-            <strong>Segundo factor</strong>
-          </article>
-        </div>
-      </div>
-    </section>
+    <PasswordManagerGuide />
 
     <section id="arquitectura" class="section">
       <div class="container">
         <div class="section-heading reveal">
           <span class="eyebrow">Código abierto</span>
           <h2>Ejecución local</h2>
-          <p>Corre el mismo motor en terminal, API Flask o suite de pruebas.</p>
+          <p>Corre el mismo motor desde consola CLI, API REST en Flask o suite de pruebas unitarias.</p>
         </div>
-        <div class="surface architecture reveal">
-          <div class="architecture-top">
-            <div>
-              <h3>PassForge en tu máquina</h3>
-              <p>Terminal CLI, API REST y tests unitarios.</p>
-            </div>
+
+        <div class="terminal-shell reveal">
+          <div class="terminal-topbar">
             <div class="architecture-tabs" role="tablist" aria-label="Modos de ejecución de PassForge">
               <button id="tab-cli" class="active" data-tab="cli" role="tab" aria-selected="true" aria-controls="panel-cli" type="button">Consola CLI</button>
               <button id="tab-flask" data-tab="flask" role="tab" aria-selected="false" aria-controls="panel-flask" tabindex="-1" type="button">Servidor Flask</button>
@@ -205,29 +125,36 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
 
           <div id="panel-cli" class="console-panel" data-panel="cli" role="tabpanel" aria-labelledby="tab-cli" tabindex="0">
             <div class="window-bar">
-              <span></span><span></span><span></span>
-              <small>bash</small>
+              <span>bash</span>
               <button class="copy-code" data-code="python -m src.cli" type="button">Copiar</button>
             </div>
-            <code><span># Generador interactivo por consola</span><br />python -m src.cli</code>
+            <div class="terminal-body">
+              <span class="terminal-comment"># Generador interactivo por consola</span>
+              <span class="terminal-line"><span class="terminal-prompt">$</span>python -m src.cli</span>
+            </div>
           </div>
 
           <div id="panel-flask" class="console-panel hidden" data-panel="flask" role="tabpanel" aria-labelledby="tab-flask" tabindex="0">
             <div class="window-bar">
-              <span></span><span></span><span></span>
-              <small>flask</small>
+              <span>flask</span>
               <button class="copy-code" data-code="python -m flask --app backend.passforge.app run --debug" type="button">Copiar</button>
             </div>
-            <code><span># Iniciar API REST local</span><br />python -m flask --app backend.passforge.app run --debug</code>
+            <div class="terminal-body">
+              <span class="terminal-comment"># Iniciar API REST local en 127.0.0.1:5000</span>
+              <span class="terminal-line"><span class="terminal-prompt">$</span>python -m flask --app backend.passforge.app run --debug</span>
+            </div>
           </div>
 
           <div id="panel-tests" class="console-panel hidden" data-panel="tests" role="tabpanel" aria-labelledby="tab-tests" tabindex="0">
             <div class="window-bar">
-              <span></span><span></span><span></span>
-              <small>unittest</small>
+              <span>unittest</span>
               <button class="copy-code" data-code="python -m unittest discover -s tests -v && python -m unittest discover -s backend/tests -v" type="button">Copiar</button>
             </div>
-            <code><span># Pruebas unitarias y de integración</span><br />python -m unittest discover -s tests -v<br />python -m unittest discover -s backend/tests -v</code>
+            <div class="terminal-body">
+              <span class="terminal-comment"># Pruebas unitarias y de integración</span>
+              <span class="terminal-line"><span class="terminal-prompt">$</span>python -m unittest discover -s tests -v</span>
+              <span class="terminal-line"><span class="terminal-prompt">$</span>python -m unittest discover -s backend/tests -v</span>
+            </div>
           </div>
 
           <div class="author-line">
@@ -251,7 +178,7 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
     <div class="container footer-row">
       <div>
         <strong>PassForge</strong>
-        <p>Generador criptográfico abierto con Python y Astro.</p>
+        <p>Contraseñas, passphrases y tokens criptográficos de código abierto.</p>
       </div>
       <div class="footer-badges">
         <span>PEP 506</span>
@@ -259,8 +186,7 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
         <span>MIT</span>
       </div>
     </div>
-    
-    <!-- Aviso legal minimalista desplegable -->
+
     <div class="container legal-accordion">
       <details id="legal-details" class="legal-details">
         <summary class="legal-summary">
@@ -296,17 +222,15 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
   themeToggle?.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.classList.add("is-theme-switching");
-    // Forzamos reflow sincrónico para registrar la transición en el 100% del árbol DOM antes del cambio de variables
     void document.documentElement.offsetHeight;
     document.documentElement.dataset.theme = next;
     localStorage.setItem("passforge-theme", next);
     syncThemeLabel();
     setTimeout(() => {
       document.documentElement.classList.remove("is-theme-switching");
-    }, 520);
+    }, 320);
   });
 
-  // Clic en la marca del navbar: desplazamiento suave arriba sin recargar
   const brandLink = document.querySelector<HTMLAnchorElement>("#brand-link");
   brandLink?.addEventListener("click", (event) => {
     event.preventDefault();
@@ -315,7 +239,6 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
     document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]").forEach((link) => link.classList.remove("nav-active"));
   });
 
-  // Control accesible del menú de navegación móvil
   const menuToggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
   const mobileNav = document.querySelector<HTMLElement>("#mobile-nav");
   const mobileLinks = Array.from(mobileNav?.querySelectorAll<HTMLAnchorElement>("a") ?? []);
@@ -381,9 +304,8 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
     if (event.matches) closeMobileMenu();
   });
 
-  // Scroll Spy: Iluminar la sección activa en el navbar con color adecuado
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
-  const sectionIds = ["generador", "guardar", "evolucion", "seguridad", "arquitectura"];
+  const sectionIds = ["generador", "evolucion", "seguridad", "arquitectura"];
   const trackedSections = sectionIds
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => el !== null);
@@ -472,7 +394,6 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
   );
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
-  // Animación suave para el acordeón legal (HTML5 Details + Web Animations API)
   const legalDetails = document.querySelector<HTMLDetailsElement>("#legal-details");
   if (legalDetails) {
     const summary = legalDetails.querySelector<HTMLElement>(".legal-summary");
@@ -503,15 +424,15 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
 
         currentAnim = legalDetails.animate(
           { height: [startHeight, endHeight] },
-          { duration: 280, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          { duration: 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
         );
 
         contentAnim = content?.animate(
           [
-            { opacity: 0, transform: "translateY(-6px)" },
+            { opacity: 0, transform: "translateY(-4px)" },
             { opacity: 1, transform: "translateY(0)" }
           ],
-          { duration: 280, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          { duration: 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
         ) || null;
 
         currentAnim.onfinish = () => {
@@ -533,15 +454,15 @@ import PasswordManagerGuide from "../components/PasswordManagerGuide.astro";
 
         currentAnim = legalDetails.animate(
           { height: [startHeight, endHeight] },
-          { duration: 240, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          { duration: 200, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
         );
 
         contentAnim = content?.animate(
           [
             { opacity: 1, transform: "translateY(0)" },
-            { opacity: 0, transform: "translateY(-6px)" }
+            { opacity: 0, transform: "translateY(-4px)" }
           ],
-          { duration: 200, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          { duration: 180, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
         ) || null;
 
         currentAnim.onfinish = () => {
