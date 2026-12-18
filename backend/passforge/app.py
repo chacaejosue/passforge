@@ -1,4 +1,4 @@
-"""Flask application factory with security headers and rate limiting."""
+"""Fábrica de la aplicación Flask con cabeceras de seguridad y rate limiting."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .routes import api
 
 
 class SlidingWindowRateLimiter:
-    """Thread-safe in-memory rate limiter per client IP."""
+    """Limitador de ventana deslizante en memoria por IP (thread-safe)."""
 
     def __init__(self, max_requests: int = 60, window_seconds: float = 60.0) -> None:
         self.max_requests = max_requests
@@ -37,7 +37,7 @@ class SlidingWindowRateLimiter:
                 retry_after = max(1, int(self.window_seconds - (now - bucket[0])) + 1)
                 return False, retry_after
             bucket.append(now)
-            # Evict stale keys periodically to bound memory usage
+            # Limpiar claves inactivas para acotar el uso de memoria
             if len(self._hits) > 2048:
                 stale_keys = [k for k, v in self._hits.items() if not v or v[-1] <= cutoff]
                 for k in stale_keys:
@@ -48,6 +48,7 @@ class SlidingWindowRateLimiter:
 def _client_ip() -> str:
     forwarded = request.headers.get("X-Forwarded-For", "")
     if forwarded:
+        # El primer valor corresponde al cliente original detrás del proxy
         return forwarded.split(",")[0].strip()
     return request.remote_addr or "unknown"
 
@@ -71,11 +72,11 @@ def create_app(rate_limit_per_minute: int | None = None) -> Flask:
 
     @app.before_request
     def enforce_rate_limit():
-        if request.path == "/api/passwords" and request.method == "POST":
+        if request.path.startswith("/api/") and request.method == "POST":
             allowed, retry_after = limiter.is_allowed(_client_ip())
             if not allowed:
                 response = jsonify(
-                    error="Demasiadas solicitudes. Por favor, espera unos segundos antes de generar más contraseñas."
+                    error="Demasiadas solicitudes. Por favor, espera unos segundos antes de generar más credenciales."
                 )
                 response.status_code = 429
                 response.headers["Retry-After"] = str(retry_after)
@@ -84,7 +85,6 @@ def create_app(rate_limit_per_minute: int | None = None) -> Flask:
 
     @app.after_request
     def add_security_and_cors_headers(response):
-        # Read the request origin without adding credentials or wildcard access.
         origin = request.headers.get("Origin", "")
         if origin in app.config["ALLOWED_ORIGINS"]:
             response.headers["Access-Control-Allow-Origin"] = origin
