@@ -2,8 +2,8 @@
 import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
 const {
-  title = "PassForge | Generador seguro de contraseñas",
-  description = "Genera contraseñas criptográficamente seguras con Python, Flask y secrets.",
+  title = "PassForge | Contraseñas, passphrases y tokens seguros",
+  description = "Genera contraseñas, passphrases y tokens criptográficamente seguros con Python secrets o Web Crypto API. Cero almacenamiento.",
 } = Astro.props;
 
 const siteUrl = "https://passforge-fresh.vercel.app";
@@ -65,6 +65,13 @@ const schemaData = {
     <!-- Schema.org Datos Estructurados JSON-LD -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schemaData)} />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <Analytics />
     <script is:inline>
       document.documentElement.classList.add("js");
@@ -81,5 +88,7 @@ const schemaData = {
       }
     </script>
   </head>
-  <body><slot /></body>
+  <body>
+    <slot />
+  </body>
 </html>
