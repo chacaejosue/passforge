@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
+import Snowfall from "../components/Snowfall.astro";
 const {
   title = "PassForge | Contraseñas, passphrases y tokens seguros",
   description = "Genera contraseñas, passphrases y tokens criptográficamente seguros con Python secrets o Web Crypto API. Cero almacenamiento.",
@@ -89,6 +90,7 @@ const schemaData = {
     </script>
   </head>
   <body>
+    <Snowfall />
     <slot />
   </body>
 </html>
