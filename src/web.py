@@ -1,4 +1,4 @@
-"""Compatibility entry point for local Flask commands."""
+"""Punto de entrada de compatibilidad para ejecutar Flask localmente."""
 
 from backend.passforge.app import app
 

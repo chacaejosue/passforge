@@ -1,4 +1,4 @@
-"""Vercel entry point for the Flask API."""
+"""Punto de entrada en Vercel para la API Flask."""
 
 from backend.passforge.app import app
 
