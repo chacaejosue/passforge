@@ -2271,7 +2271,56 @@ html.js .reveal.visible {
   }
 }
 
+/* Efecto sutil de nieve (adaptado de finpal) */
+.snowfall-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes pf-snowfall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 105dvh, 0);
+  }
+}
+
+.pf-snowflake {
+  position: absolute;
+  top: -1rem;
+  border-radius: 9999px;
+  background: rgba(2, 132, 199, 0.65);
+  box-shadow: 0 0 3px rgba(2, 132, 199, 0.22);
+  will-change: transform;
+  animation-name: pf-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+[data-theme="dark"] .pf-snowflake {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+@media print {
+  .snowfall-layer {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pf-snowflake {
+    display: none;
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }
